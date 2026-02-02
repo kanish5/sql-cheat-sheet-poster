@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SQL Cheat Sheet Poster</title>
+  <style>
+    /* ---------- PRINT/EXPORT FRIENDLY SETUP ---------- */
+    :root{
+      /* Poster size: LinkedIn portrait (4:5) */
+      --w: 1080px;
+      --h: 1350px;
+
+      /* Colors */
+      --bg1: #0b1220;
+      --bg2: #0a0f1a;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.04);
+      --border: rgba(255,255,255,.10);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --soft: rgba(255,255,255,.58);
+
+      /* Accents */
+      --accent: #63e6be;    /* mint */
+      --accent2:#74c0fc;    /* sky */
+      --accent3:#ffd43b;    /* amber */
+
+      /* Typography */
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    * { box-sizing: border-box; }
+    body{
+      margin:0;
+      background:#111;
+      font-family: var(--font);
+      color: var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      padding:24px;
+    }
+
+    /* Poster canvas */
+    .poster{
+      width: var(--w);
+      height: var(--h);
+      position: relative;
+      overflow:hidden;
+      border-radius: 28px;
+      background:
+        radial-gradient(1200px 900px at 15% 10%, rgba(116,192,252,.18), transparent 55%),
+        radial-gradient(900px 900px at 85% 35%, rgba(99,230,190,.16), transparent 55%),
+        radial-gradient(900px 900px at 40% 100%, rgba(255,212,59,.10), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 24px 70px rgba(0,0,0,.55);
+    }
+
+    /* Top header */
+    header{
+      padding: 56px 64px 16px;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+    .pill{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      width: fit-content;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      font-size: 18px;
+      letter-spacing:.2px;
+      color: var(--muted);
+    }
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      box-shadow: 0 0 0 4px rgba(116,192,252,.12);
+    }
+    h1{
+      margin:0;
+      font-size: 56px;
+      line-height: 1.05;
+      letter-spacing: -0.8px;
+    }
+    .subtitle{
+      margin:0;
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1.35;
+      max-width: 880px;
+    }
+
+    /* Grid content */
+    main{
+      padding: 28px 64px 64px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .card{
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 22px 18px;
+      position:relative;
+      min-height: 260px;
+    }
+
+    .card h2{
+      margin:0 0 10px;
+      font-size: 22px;
+      letter-spacing: -0.2px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .badge{
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--muted);
+      background: rgba(0,0,0,.18);
+      margin-left:auto;
+    }
+
+    .kvs{
+      margin: 8px 0 0;
+      padding:0;
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      font-size: 18px;
+      line-height:1.35;
+    }
+    .kvs li{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+    }
+
+    code{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 16px;
+      padding: 3px 8px;
+      border-radius: 10px;
+      background: rgba(0,0,0,.28);
+      border: 1px solid rgba(255,255,255,.10);
+      color: rgba(255,255,255,.92);
+      white-space: nowrap;
+    }
+
+    .desc{
+      color: var(--soft);
+      margin-top: 10px;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .accentLine{
+      position:absolute;
+      top: 18px; left: 18px;
+      width: 6px; height: 44px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--accent2), var(--accent));
+      opacity:.95;
+    }
+
+    /* Footer quote */
+    footer{
+      position:absolute;
+      left: 64px;
+      right: 64px;
+      bottom: 30px;
+      padding: 18px 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.20);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 18px;
+    }
+    .quote{
+      margin:0;
+      font-size: 18px;
+      color: rgba(255,255,255,.85);
+      line-height:1.35;
+    }
+    .quote strong{
+      color: #fff;
+    }
+    .signature{
+      font-size: 14px;
+      color: rgba(255,255,255,.60);
+      white-space:nowrap;
+    }
+
+    /* Make it scale down nicely on smaller screens */
+    .wrap{
+      transform-origin: top left;
+    }
+    @media (max-width: 1150px){
+      .poster{
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+      }
+      main{ grid-template-columns: 1fr; }
+      footer{ position: static; margin: 0 64px 44px; }
+    }
+
+    /* Print settings */
+    @media print{
+      body{ background:#fff; padding:0; }
+      .poster{
+        box-shadow:none;
+        border:none;
+        border-radius:0;
+        width: var(--w);
+        height: var(--h);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="poster" role="img" aria-label="SQL Cheat Sheet poster for Data & Business Analysts">
+
+    <header>
+      <div class="pill"><span class="dot"></span> Analyst Edition • One-page Poster</div>
+      <h1>SQL Cheat Sheet<br/>for Data & Business Analysts</h1>
+      <p class="subtitle">
+        Theory-first: <b>what</b> each concept does + <b>where</b> analysts use it most in real work.
+        Designed to be saved & reused.
+      </p>
+    </header>
+
+    <main>
+      <!-- Core SQL -->
+      <section class="card">
+        <span class="accentLine"></span>
+        <h2>Core SQL (Daily Use) <span class="badge">reporting</span></h2>
+        <ul class="kvs">
+          <li><code>SELECT</code><span>Choose required columns (the “output”).</span></li>
+          <li><code>FROM</code><span>Pick the source table (truth matters).</span></li>
+          <li><code>WHERE</code><span>Filter rows early (dates, region, product).</span></li>
+          <li><code>ORDER BY</code><span>Rank results (top performers).</span></li>
+          <li><code>LIMIT</code><span>Top-N insights + fast previews.</span></li>
+        </ul>
+        <div class="desc">Used most for dashboards, KPI pulls, and quick stakeholder questions.</div>
+      </section>
+
+      <!-- Aggregation -->
+      <section class="card">
+        <span class="accentLine"></span>
+        <h2>Aggregation & Metrics <span class="badge">kpis</span></h2>
+        <ul class="kvs">
+          <li><code>GROUP BY</code><span>Summarize by category (month/region/product).</span></li>
+          <li><code>COUNT</code> <code>SUM</code> <code>AVG</code><span>Core KPI math.</span></li>
+          <li><code>HAVING</code><span>Filter groups after aggregation (thresholds).</span></li>
+          <li><code>DISTINCT</code><span>Unique counts + de-dup checks.</span></li>
+        </ul>
+        <div class="desc">Used most for revenue by month, performance by segment, and metric validation.</div>
+      </section>
+
+      <!-- Joins -->
+      <section class="card">
+        <span class="accentLine"></span>
+        <h2>Joins (Business Glue) <span class="badge">data stitching</span></h2>
+        <ul class="kvs">
+          <li><code>INNER JOIN</code><span>Only matching rows (strict matching).</span></li>
+          <li><code>LEFT JOIN</code><span>Keep all primary rows (most common in analytics).</span></li>
+        </ul>
+        <div class="desc">Used most to connect customers ↔ orders, products ↔ sales, marketing ↔ conversions.</div>
+      </section>
+
+      <!-- Business Logic -->
+      <section class="card">
+        <span class="accentLine"></span>
+        <h2>Business Logic <span class="badge">rules</span></h2>
+        <ul class="kvs">
+          <li><code>CASE WHEN</code><span>Segmentation, labels, status rules.</span></li>
+          <li><code>COALESCE</code><span>Turn NULL into 0 / fallback values.</span></li>
+          <li><code>NULLIF</code><span>Avoid divide-by-zero in ratios.</span></li>
+        </ul>
+        <div class="desc">Used most for clean metrics, category rules, and consistent reporting definitions.</div>
+      </section>
+
+      <!-- Advanced -->
+      <section class="card" style="grid-column: 1 / -1; min-height: 240px;">
+        <span class="accentLine"></span>
+        <h2>Advanced (High-Impact) <span class="badge">interviews + real work</span></h2>
+        <ul class="kvs" style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px 24px;">
+          <li><code>Window</code><span>Rankings, running totals, latest per group.</span></li>
+          <li><code>CTEs (WITH)</code><span>Readable multi-step analysis.</span></li>
+          <li><code>Subqueries</code><span>Compare against derived metrics (avg, max, etc.).</span></li>
+          <li><code>Date Filters</code><span>Trends, MoM/YoY, period slicing.</span></li>
+        </ul>
+        <div class="desc">Used most for “top-N per group”, cohort-style questions, and scalable analytics queries.</div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="quote">
+        <strong>SQL isn’t about syntax.</strong> It’s about answering business questions with data.
+      </p>
+      <div class="signature"> By • Kanish Tyagi</div>
+    </footer>
+
+  </div>
+</body>
+</html>
